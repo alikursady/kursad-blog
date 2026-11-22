@@ -88,6 +88,7 @@ html {
   background: var(--gok);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-behavior: smooth;
 }
 body {
   margin: 0;
@@ -541,6 +542,7 @@ a { -webkit-tap-highlight-color: transparent; }
 .bildirim.acik { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .cicek, .asagi, .kelime, .kalite, .gorun .biliyordum, .gorun .gonder { animation: none; }
   .kalpli .gobek .kalp svg, .don .kalp3 path { animation: none; }
   .gobek > span, .kalp3-yazi, .kalp3 svg, .soru { transition-duration: 0.01s; transition-delay: 0s; }
@@ -858,6 +860,18 @@ a { -webkit-tap-highlight-color: transparent; }
     if (koparilan === N) bitir();
   }
 
+  /* Fal bitince mektubu kaçırmasın: kendisi aşağı inmediyse sayfa mektuba kayar. */
+  function mektubaGit() {
+    if (document.visibilityState === "hidden") return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (y > 60) return;
+    var m = document.querySelector(".mektup");
+    if (!m) return;
+    var hedef = Math.max(0, m.getBoundingClientRect().top + y - 36);
+    try { window.scrollTo({ top: hedef, behavior: azHareket ? "auto" : "smooth" }); }
+    catch (e) { window.scrollTo(0, hedef); }
+  }
+
   function bitir() {
     bitti = true;
     papatya.setAttribute("aria-label", "Kalp");
@@ -873,7 +887,8 @@ a { -webkit-tap-highlight-color: transparent; }
         n.innerHTML = KALITE;
         cevap.replaceChildren ? cevap.replaceChildren(n) : (cevap.innerHTML = "", cevap.appendChild(n));
         asagi.hidden = false;
-      }, 1700);
+        setTimeout(mektubaGit, 2600);
+      }, 1400);
     }, 900);
   }
 
