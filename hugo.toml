@@ -5,6 +5,8 @@ title = "kursadyanik.com"
 theme = "PaperMod"
 buildFuture = false
 enableRobotsTXT = true
+# Site kapatildi: sadece kapanis sayfasi uretilir.
+disableKinds = ["RSS", "sitemap", "taxonomy", "term"]
 # Etiketler yazıldığı gibi görünsün ("talaşlı imalat" -> "Talaşlı Imalat" olmasın).
 capitalizeListTitles = false
 rssLimit = 20
@@ -24,7 +26,7 @@ copyright = "Hiçbir hakkı saklı değildir."
     notAlternative = true
 
 [outputs]
-  home = ["HTML", "RSS", "llms"]
+  home = ["HTML"]
 
 [imaging]
   quality = 82
