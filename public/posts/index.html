@@ -4,202 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#030303">
-<title>410 | Site kapatıldı</title>
-<style>
-  :root { --bg: #030303; --fg: #ececec; --dim: #7c7c7c; --r: #ff1f3d; --c: #19e6ff; }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
-  body {
-    background: var(--bg); color: var(--fg); overflow: hidden;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-    -webkit-font-smoothing: antialiased;
-  }
+<title>Hello, world!</title>
+<meta name="author" content="kursadyanik.com">
+<meta name="description" content="Hello, world! - Kursad Yanik. ">
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700,800|Roboto+Condensed:300,400,700&amp;subset=latin-ext" rel="stylesheet">
+<style type="text/css">
+a,abbr,acronym,address,applet,article,aside,audio,b,big,blockquote,body,canvas,caption,center,cite,code,dd,del,details,dfn,div,dl,dt,em,embed,fieldset,figcaption,figure,footer,form,h1,h2,h3,h4,h5,h6,header,hgroup,html,i,iframe,img,ins,kbd,label,legend,mark,nav,object,output,p,pre,q,ruby,s,samp,section,small,span,strike,strong,sub,summary,sup,table,tbody,td,tfoot,th,thead,time,tr,tt,u,var,video{margin:0;padding:0;border:0;font-size:100%;vertical-align:baseline; text-decoration: none;}
+body {font-family: 'Open Sans Condensed', sans-serif; background-image:url(https://i.hizliresim.com/k9rJgr.jpg); background-color: #1c1d3c; background-repeat:no-repeat; background-size: cover; color: #454545;}
 
-  /* Ekran katmanlari */
-  #grain { position: fixed; inset: 0; width: 100%; height: 100%; opacity: .09; pointer-events: none; z-index: 6; mix-blend-mode: screen; }
-  .scan { position: fixed; inset: 0; pointer-events: none; z-index: 7;
-    background: repeating-linear-gradient(to bottom, rgba(0,0,0,.45) 0 1px, transparent 1px 3px); }
-  .band { position: fixed; left: 0; right: 0; height: 22vh; top: -25vh; pointer-events: none; z-index: 7;
-    background: linear-gradient(to bottom, transparent, rgba(255,255,255,.05) 50%, transparent);
-    animation: band 6s linear infinite; }
-  .vig { position: fixed; inset: 0; pointer-events: none; z-index: 8;
-    background: radial-gradient(ellipse 75% 70% at center, transparent 40%, rgba(0,0,0,.92) 100%); }
-  .grid { position: fixed; inset: -50%; pointer-events: none; z-index: 0; opacity: .06;
-    background-image: linear-gradient(var(--fg) 1px, transparent 1px), linear-gradient(90deg, var(--fg) 1px, transparent 1px);
-    background-size: 64px 64px; transform: perspective(500px) rotateX(62deg) translateY(18%);
-    animation: drift 14s linear infinite; }
+.siteOrtala {width: 1000px; height: auto; overflow: hidden; display: block; position: relative; text-align: center; margin: 0px auto;}
+.siteOrtala img {width: 90%; height: auto; position: relative; right: 0px; margin-top: 150px;}
+.kyanik {width: 30%; height: auto; overflow: hidden; display: block; position: absolute; padding: 20px; background: #ffffff; border-radius: 20px; top: 50px; left: 0px;}
+.kyanik strong {text-align: left!important; width: 100%; height: auto; overflow: hidden; display: block; font-size: 14px; font-weight: 600;}
+.kyanik strong p {text-align: right; font-weight: 900;}
+.kyanik span {font-size: 14px; font-weight: 400; margin-top: 20px; width: 100%; height: auto; overflow: hidden; display: block;}
 
-  /* Tup: kapanip acilan ekran */
-  .tube { position: fixed; inset: 0; z-index: 2; display: grid; place-items: center; transform-origin: center; }
-  .tube.off { animation: off .75s cubic-bezier(.75,0,.25,1) forwards; }
-  .tube.on  { animation: on .9s steps(1) both; }
-  .dot { position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%;
-    background: #fff; box-shadow: 0 0 18px 6px rgba(255,255,255,.7); opacity: 0; z-index: 3; pointer-events: none; }
-  .dot.show { animation: dot 1s ease-out forwards; }
-
-  main { text-align: center; padding: 24px; }
-
-  /* 410: dilimlere bolunmus yazi */
-  .code { position: relative; margin: 0 auto; line-height: .82;
-    font-family: "Arial Black", "Helvetica Neue", Impact, sans-serif; font-weight: 900;
-    font-size: clamp(130px, 31vw, 360px); letter-spacing: -.05em; }
-  .code .base { visibility: hidden; display: block; }
-  .code .s { position: absolute; inset: 0; display: block; will-change: transform; }
-  .code .s.r { color: var(--r); mix-blend-mode: screen; opacity: .85; }
-  .code .s.c { color: var(--c); mix-blend-mode: screen; opacity: .85; }
-  .code .s.w { color: var(--fg); text-shadow: 0 0 30px rgba(255,255,255,.18); }
-
-  .rule { width: min(420px, 70vw); height: 1px; margin: clamp(20px, 4vw, 36px) auto 0;
-    background: linear-gradient(90deg, transparent, var(--r) 20%, var(--r) 80%, transparent);
-    box-shadow: 0 0 12px var(--r); transform-origin: left; animation: rule 1.4s .6s cubic-bezier(.2,.8,.2,1) both; }
-
-  .l1 { position: relative; display: inline-block; margin: clamp(18px, 3vw, 28px) 0 0;
-    font-size: clamp(19px, 3.1vw, 30px); font-weight: 700; letter-spacing: .03em; }
-  .l1::before, .l1::after { content: attr(data-text); position: absolute; inset: 0; mix-blend-mode: screen; }
-  .l1::before { color: var(--r); animation: jit 2.9s infinite steps(1); }
-  .l1::after  { color: var(--c); animation: jit 3.7s infinite steps(1) reverse; }
-  .l2 { margin: 14px 0 0; color: var(--dim); min-height: 1.5em;
-    font-size: clamp(12px, 1.8vw, 16px); letter-spacing: .2em; text-transform: uppercase; }
-  .cur { display: inline-block; width: .62em; height: 1.05em; margin-left: 5px; vertical-align: -.17em; background: var(--r); animation: blink .9s steps(1) infinite; }
-
-  body.hit .tube { filter: url(#warp) contrast(1.4); }
-  body.hit .grid { opacity: .16; }
-  body.inv .tube { filter: invert(1) hue-rotate(180deg); }
-
-  @keyframes band { to { top: 105vh; } }
-  @keyframes drift { to { background-position: 0 64px; } }
-  @keyframes blink { 50% { opacity: 0; } }
-  @keyframes rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes jit {
-    0%, 84%, 100% { transform: none; clip-path: inset(0 0 100% 0); }
-    85% { transform: translate(-5px, 0); clip-path: inset(10% 0 55% 0); }
-    88% { transform: translate(6px, 1px); clip-path: inset(50% 0 10% 0); }
-    91% { transform: translate(-2px, 0); clip-path: inset(30% 0 40% 0); }
-  }
-  @keyframes on {
-    0% { opacity: 0; transform: scale(1, .004); filter: brightness(6); }
-    10% { opacity: 1; transform: scale(1, .004); }
-    30% { transform: scale(1, 1); filter: brightness(2.5); }
-    38% { opacity: .2; filter: none; } 46% { opacity: 1; } 56% { opacity: .5; } 64% { opacity: 1; }
-  }
-  @keyframes off {
-    0%   { transform: scale(1, 1); filter: brightness(1); opacity: 1; }
-    55%  { transform: scale(1, .004); filter: brightness(5); opacity: 1; }
-    100% { transform: scale(0, .004); filter: brightness(10); opacity: 0; }
-  }
-  @keyframes dot { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.2); } }
+@media (max-width: 768px){
+	body {background-repeat:repeat-y!important;}
+	.siteOrtala {width: 90%;}
+	.kyanik {width: 85%;}
+	.kyanik strong {font-size: 12px!important;}
+	.kyanik span {font-size: 12px!important;}
+	.siteOrtala img {margin-top: 300px;}
+}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="warp"><feTurbulence type="fractalNoise" baseFrequency="0.002 0.8" numOctaves="1" seed="7"/><feDisplacementMap in="SourceGraphic" scale="55"/></filter>
-</svg>
-<div class="grid" aria-hidden="true"></div>
-<canvas id="grain" aria-hidden="true"></canvas>
-<div class="scan" aria-hidden="true"></div>
-<div class="band" aria-hidden="true"></div>
-<div class="vig" aria-hidden="true"></div>
-<div class="dot" id="dot" aria-hidden="true"></div>
 
-<div class="tube on" id="tube">
-  <main>
-    <h1 class="code" id="code"><span class="base">410</span></h1>
-    <div class="rule" aria-hidden="true"></div>
-    <p class="l1" data-text="Bu site kapatıldı.">Bu site kapatıldı.</p>
-    <p class="l2"><span id="t">Aradığın şey artık burada yok.</span><span class="cur" aria-hidden="true"></span></p>
-  </main>
+<div style="width: 100%; height: auto; overflow: hidden; display: block; position: relative; margin: 0px auto;">
+<div class="siteOrtala">
+
+<div class="kyanik">
+<strong>
+“There is an infinite amount of hope in the universe… but not for us.”</strong>
+<span>Çook yakındaa...</span>
 </div>
 
-<script>
-(function () {
-  var rnd = function (a, b) { return a + Math.random() * (b - a); };
+<img src="https://i.hizliresim.com/0RVL7o.png" alt="?"/>
 
-  // Film greni
-  var cv = document.getElementById("grain"), cx = cv.getContext("2d"), img;
-  function size() { cv.width = Math.max(1, Math.ceil(innerWidth / 3)); cv.height = Math.max(1, Math.ceil(innerHeight / 3)); img = cx.createImageData(cv.width, cv.height); }
-  size(); addEventListener("resize", size);
-  var fr = 0;
-  (function grain() {
-    if (fr++ % 2 === 0) {
-      var d = img.data;
-      for (var i = 0; i < d.length; i += 4) { var v = Math.random() * 255 | 0; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
-      cx.putImageData(img, 0, 0);
-    }
-    requestAnimationFrame(grain);
-  })();
+</div>
+</div>
+<iframe width="0" height="0" src="https://www.youtube.com/embed/dG13G_i8hg4?&amp;autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 
-  // 410'u yatay dilimlere bol
-  var code = document.getElementById("code"), N = 14, slices = [];
-  ["r", "c", "w"].forEach(function (k) {
-    for (var i = 0; i < N; i++) {
-      var s = document.createElement("span");
-      s.className = "s " + k; s.textContent = "410"; s.setAttribute("aria-hidden", "true");
-      s.style.clipPath = "inset(" + (i * 100 / N) + "% 0 " + (100 - (i + 1) * 100 / N) + "% 0)";
-      code.appendChild(s); slices.push({ el: s, k: k, i: i });
-    }
-  });
-  code.setAttribute("aria-label", "410");
-
-  var power = 0; // 0 sakin, 1 hafif, 2 sert
-  function frame() {
-    var row = [];
-    for (var i = 0; i < N; i++) {
-      var p = power === 2 ? .7 : power === 1 ? .22 : .04;
-      row[i] = Math.random() < p ? rnd(-1, 1) * (power === 2 ? 60 : power === 1 ? 18 : 6) : 0;
-    }
-    var spread = power === 2 ? rnd(6, 16) : power === 1 ? rnd(3, 7) : rnd(1.5, 3);
-    slices.forEach(function (o) {
-      var x = row[o.i] + (o.k === "r" ? -spread : o.k === "c" ? spread : 0);
-      var y = o.k === "w" ? 0 : (o.k === "r" ? 1 : -1) * (power ? rnd(0, 3) : 0);
-      o.el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
-    });
-    setTimeout(frame, power === 2 ? 45 : power === 1 ? 70 : 120);
-  }
-  frame();
-
-  // Ara ara sinyal kopmasi
-  var b = document.body;
-  (function storm() {
-    setTimeout(function () {
-      var hard = Math.random() < .45;
-      power = hard ? 2 : 1;
-      if (hard) b.classList.add("hit");
-      if (hard && Math.random() < .5) setTimeout(function () { b.classList.add("inv"); setTimeout(function () { b.classList.remove("inv"); }, 70); }, 90);
-      setTimeout(function () { power = 0; b.classList.remove("hit"); storm(); }, hard ? rnd(220, 420) : rnd(300, 700));
-    }, rnd(1400, 3800));
-  })();
-
-  // Son satiri bozuk karakterlerle yaz, sonra ekrani kapat ve yeniden ac
-  var t = document.getElementById("t"), msg = t.textContent, glyph = "#%&@$*+=<>/\\|_01";
-  var tube = document.getElementById("tube"), dot = document.getElementById("dot");
-  t.setAttribute("aria-label", msg);
-  function type(done) {
-    var i = 0; t.textContent = "";
-    (function step() {
-      if (i > msg.length) return done();
-      t.textContent = msg.slice(0, i) + (i < msg.length ? glyph[Math.random() * glyph.length | 0] : "");
-      i++; setTimeout(step, rnd(40, 110));
-    })();
-  }
-  function cycle() {
-    tube.className = "tube on";
-    setTimeout(function () {
-      type(function () {
-        setTimeout(function () {
-          power = 2; b.classList.add("hit");
-          setTimeout(function () {
-            power = 0; b.classList.remove("hit");
-            tube.className = "tube off";
-            setTimeout(function () { dot.className = "dot show"; }, 560);
-            setTimeout(function () { dot.className = "dot"; cycle(); }, 3200);
-          }, 380);
-        }, 9000);
-      });
-    }, 1300);
-  }
-  cycle();
-})();
-</script>
 </body>
 </html>
+<!-- 
+Oturuyorum burada
+sarhoş şimdi.
+Ben
+bir dizi
+küçük zafer
+ve kocaman mağlubiyetlerim
+ve başkaları kadar
+ben de
+şaşırıyorum
+oradan buraya
+adam öldürmeden
+veya
+öldürülmeden
+geldiğime;
+kendimi
+bulmadan
+bir tımarhanede. -->
